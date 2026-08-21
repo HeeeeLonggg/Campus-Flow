@@ -1,9 +1,7 @@
 package com.wwhy.vo;
 
-import com.sun.corba.se.impl.activation.ServerTableEntry;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
-import jdk.nashorn.internal.objects.annotations.Getter;
 
 import java.io.Serializable;
 /**
