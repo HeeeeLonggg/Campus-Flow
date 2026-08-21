@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.VenueDao">
+    <resultMap id="BaseResultMap" type="com.wwhy.entity.VenueEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="name" property="name" jdbcType="VARCHAR"/>
+        <result column="location" property="location" jdbcType="VARCHAR"/>
+        <result column="capacity" property="capacity" jdbcType="INTEGER"/>
+        <result column="facilities" property="facilities" jdbcType="VARCHAR"/>
+        <result column="open_time" property="openTime" jdbcType="VARCHAR"/>
+        <result column="close_time" property="closeTime" jdbcType="VARCHAR"/>
+        <result column="status" property="status" jdbcType="TINYINT"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, name, location, capacity, facilities, open_time, close_time, status, created_at, updated_at
+    </sql>
+
+    <select id="selectAll" resultMap="BaseResultMap" parameterType="com.wwhy.entity.VenueEntity">
+        select <include refid="Base_Column_List"/> from venue
+        <where>
+            <if test="name != null and name.trim().length() > 0">and name like concat('%', #{name,jdbcType=VARCHAR}, '%')</if>
+            <if test="location != null and location.trim().length() > 0">and location like concat('%', #{location,jdbcType=VARCHAR}, '%')</if>
+            <if test="status != null">and status = #{status,jdbcType=TINYINT}</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="long">
+        select <include refid="Base_Column_List"/> from venue where id = #{id,jdbcType=BIGINT}
+    </select>
+
+    <insert id="insertSelective" parameterType="com.wwhy.entity.VenueEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into venue
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="location != null">location,</if>
+            <if test="capacity != null">capacity,</if>
+            <if test="facilities != null">facilities,</if>
+            <if test="openTime != null">open_time,</if>
+            <if test="closeTime != null">close_time,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name,jdbcType=VARCHAR},</if>
+            <if test="location != null">#{location,jdbcType=VARCHAR},</if>
+            <if test="capacity != null">#{capacity,jdbcType=INTEGER},</if>
+            <if test="facilities != null">#{facilities,jdbcType=VARCHAR},</if>
+            <if test="openTime != null">#{openTime,jdbcType=VARCHAR},</if>
+            <if test="closeTime != null">#{closeTime,jdbcType=VARCHAR},</if>
+            <if test="status != null">#{status,jdbcType=TINYINT},</if>
+        </trim>
+    </insert>
+
+    <update id="updateStatus">
+        update venue set status = #{status,jdbcType=TINYINT}, updated_at = now()
+        where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>

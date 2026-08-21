@@ -10,6 +10,7 @@ import Score from '@/pages/Score'
 import Teacher from '@/pages/Teacher'
 import Log from '@/pages/Log'
 import BasicData from '@/pages/BasicData'
+import Venue from '@/pages/Venue'
 
 let routes = [
   {
@@ -60,6 +61,13 @@ let routes = [
         name: '基础数据',
         auth:'teacher',
         iconCls: 'fa fa-database fa-fw'
+      },
+      {
+        path: '/venue',
+        component: Venue,
+        name: '场地管理',
+        auth:'teacher',
+        iconCls: 'fa fa-building-o fa-fw'
       },
       {
         path: '/log',
