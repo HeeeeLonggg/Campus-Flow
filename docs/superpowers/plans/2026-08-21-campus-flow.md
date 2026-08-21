@@ -78,11 +78,11 @@
 - Consumes: `venueId`, `startTime`, `endTime`, organizer ID.
 - Produces: `ReservationValidationResult` with `available`, `conflictingReservationId`, and `message`.
 
-- [ ] Write a failing test that `09:00-10:00` and `09:30-10:30` for one venue conflict.
-- [ ] Write a failing test that `09:00-10:00` and `10:00-11:00` do not conflict.
-- [ ] Implement the query predicate `existing.start_time < requestedEnd AND existing.end_time > requestedStart` for active reservation statuses.
-- [ ] Run the reservation test class and the complete backend test suite.
-- [ ] Commit with `feat: add reservation conflict detection`.
+- [x] Write a failing test that `09:00-10:00` and `09:30-10:30` for one venue conflict.
+- [x] Write a failing test that `09:00-10:00` and `10:00-11:00` do not conflict.
+- [x] Implement the query predicate `existing.start_time < requestedEnd AND existing.end_time > requestedStart` for active reservation statuses.
+- [x] Run the reservation test class and the complete backend test suite.
+- [x] Commit with `feat: add reservation conflict detection`.
 
 ### Task 5: Student Registration
 

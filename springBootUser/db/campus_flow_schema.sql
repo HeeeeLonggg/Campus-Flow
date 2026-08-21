@@ -42,3 +42,18 @@ CREATE TABLE IF NOT EXISTS audit_log (
     PRIMARY KEY (id),
     KEY idx_audit_activity (activity_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS venue_reservation (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    venue_id BIGINT NOT NULL,
+    activity_id BIGINT,
+    organizer_id BIGINT NOT NULL,
+    start_time DATETIME NOT NULL,
+    end_time DATETIME NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_reservation_venue_time (venue_id, start_time, end_time),
+    KEY idx_reservation_status (status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

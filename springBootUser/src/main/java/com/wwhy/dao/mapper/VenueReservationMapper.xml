@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.VenueReservationDao">
+    <resultMap id="BaseResultMap" type="com.wwhy.entity.VenueReservationEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="venue_id" property="venueId" jdbcType="BIGINT"/>
+        <result column="activity_id" property="activityId" jdbcType="BIGINT"/>
+        <result column="organizer_id" property="organizerId" jdbcType="BIGINT"/>
+        <result column="start_time" property="startTime" jdbcType="TIMESTAMP"/>
+        <result column="end_time" property="endTime" jdbcType="TIMESTAMP"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">id, venue_id, activity_id, organizer_id, start_time, end_time, status, created_at, updated_at</sql>
+    <select id="findConflicts" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List"/> from venue_reservation
+        where venue_id = #{venueId,jdbcType=BIGINT}
+          and start_time &lt; #{endTime,jdbcType=TIMESTAMP}
+          and end_time &gt; #{startTime,jdbcType=TIMESTAMP}
+          and status in ('PENDING', 'APPROVED')
+          <if test="excludeId != null">and id != #{excludeId,jdbcType=BIGINT}</if>
+        order by start_time asc
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap" parameterType="com.wwhy.entity.VenueReservationEntity">
+        select <include refid="Base_Column_List"/> from venue_reservation
+        <where>
+            <if test="venueId != null">and venue_id = #{venueId,jdbcType=BIGINT}</if>
+            <if test="status != null">and status = #{status,jdbcType=VARCHAR}</if>
+        </where>
+        order by start_time desc
+    </select>
+    <insert id="insertSelective" parameterType="com.wwhy.entity.VenueReservationEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into venue_reservation (venue_id, activity_id, organizer_id, start_time, end_time, status)
+        values (#{venueId,jdbcType=BIGINT}, #{activityId,jdbcType=BIGINT}, #{organizerId,jdbcType=BIGINT},
+                #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP}, #{status,jdbcType=VARCHAR})
+    </insert>
+</mapper>

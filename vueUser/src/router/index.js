@@ -13,6 +13,7 @@ import BasicData from '@/pages/BasicData'
 import Venue from '@/pages/Venue'
 import Activity from '@/pages/Activity'
 import ActivityApproval from '@/pages/ActivityApproval'
+import Reservation from '@/pages/Reservation'
 
 let routes = [
   {
@@ -84,6 +85,13 @@ let routes = [
         name: '活动审批',
         auth:'teacher',
         iconCls: 'fa fa-check-square-o fa-fw'
+      },
+      {
+        path: '/reservation',
+        component: Reservation,
+        name: '场地预约',
+        auth:'student',
+        iconCls: 'fa fa-clock-o fa-fw'
       },
       {
         path: '/log',
