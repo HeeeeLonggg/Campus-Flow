@@ -24,8 +24,8 @@
 - Create: `THIRD_PARTY_NOTICES.md`, `docs/superpowers/specs/2026-08-21-campus-flow-design.md`
 
 - [x] Add source attribution, design documentation, and repository ignore rules.
-- [ ] Verify `git diff --check` reports no whitespace errors.
-- [ ] Commit with `chore: initialize CampusFlow project`.
+- [x] Verify `git diff --check` reports no whitespace errors.
+- [x] Commit with the sanitized baseline history.
 
 ### Task 2: Venue Management
 
@@ -41,11 +41,11 @@
 **Interfaces:**
 - Produces: `POST /venue/save`, `GET /venue/list`, `PUT /venue/{id}/status`.
 
-- [ ] Write service tests showing an active venue is returned by a list query and a disabled venue cannot be reserved.
-- [ ] Run the tests and verify the missing Venue service fails.
-- [ ] Implement entity, mapper, service, controller, SQL migration, and Vue management page.
-- [ ] Run backend tests and the Vue production build.
-- [ ] Commit with `feat: add venue management`.
+- [x] Write service tests showing an active venue is returned by a list query and a disabled venue cannot be reserved.
+- [x] Run the tests and verify the missing Venue service fails.
+- [x] Implement entity, mapper, service, controller, SQL migration, and Vue management page.
+- [x] Run backend tests and the Vue production build.
+- [x] Commit with `feat: add venue management`.
 
 ### Task 3: Activity Creation and Approval
 
