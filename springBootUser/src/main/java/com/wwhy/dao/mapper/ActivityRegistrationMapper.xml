@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.ActivityRegistrationDao">
+    <resultMap id="BaseResultMap" type="com.wwhy.entity.ActivityRegistrationEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="activity_id" property="activityId" jdbcType="BIGINT"/>
+        <result column="student_id" property="studentId" jdbcType="BIGINT"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="registered_at" property="registeredAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <select id="countRegistered" resultType="int" parameterType="long">
+        select count(1) from activity_registration where activity_id = #{activityId,jdbcType=BIGINT} and status = 'REGISTERED'
+    </select>
+    <select id="existsRegistered" resultType="int">
+        select count(1) from activity_registration where activity_id = #{activityId,jdbcType=BIGINT}
+        and student_id = #{studentId,jdbcType=BIGINT} and status = 'REGISTERED'
+    </select>
+    <select id="selectByActivityId" resultMap="BaseResultMap" parameterType="long">
+        select id, activity_id, student_id, status, registered_at, updated_at from activity_registration
+        where activity_id = #{activityId,jdbcType=BIGINT} order by id desc
+    </select>
+    <insert id="insertSelective" parameterType="com.wwhy.entity.ActivityRegistrationEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into activity_registration (activity_id, student_id, status)
+        values (#{activityId,jdbcType=BIGINT}, #{studentId,jdbcType=BIGINT}, #{status,jdbcType=VARCHAR})
+    </insert>
+    <update id="cancel">
+        update activity_registration set status = 'CANCELLED', updated_at = now()
+        where activity_id = #{activityId,jdbcType=BIGINT} and student_id = #{studentId,jdbcType=BIGINT} and status = 'REGISTERED'
+    </update>
+</mapper>

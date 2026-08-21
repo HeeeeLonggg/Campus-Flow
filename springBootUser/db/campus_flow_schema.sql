@@ -57,3 +57,15 @@ CREATE TABLE IF NOT EXISTS venue_reservation (
     KEY idx_reservation_venue_time (venue_id, start_time, end_time),
     KEY idx_reservation_status (status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS activity_registration (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    activity_id BIGINT NOT NULL,
+    student_id BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'REGISTERED',
+    registered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_activity_student (activity_id, student_id),
+    KEY idx_registration_activity_status (activity_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

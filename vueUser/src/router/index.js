@@ -14,6 +14,7 @@ import Venue from '@/pages/Venue'
 import Activity from '@/pages/Activity'
 import ActivityApproval from '@/pages/ActivityApproval'
 import Reservation from '@/pages/Reservation'
+import Registration from '@/pages/Registration'
 
 let routes = [
   {
@@ -92,6 +93,13 @@ let routes = [
         name: '场地预约',
         auth:'student',
         iconCls: 'fa fa-clock-o fa-fw'
+      },
+      {
+        path: '/registration',
+        component: Registration,
+        name: '活动报名',
+        auth:'student',
+        iconCls: 'fa fa-users fa-fw'
       },
       {
         path: '/log',

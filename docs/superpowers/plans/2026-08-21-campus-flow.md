@@ -95,11 +95,11 @@
 - Consumes: approved activity ID, student ID, capacity.
 - Produces: `POST /activity/{id}/registrations` and `DELETE /activity/{id}/registrations/me`.
 
-- [ ] Write a failing test that registration fails when capacity is reached.
-- [ ] Write a failing test that duplicate registration by the same student fails.
-- [ ] Implement registration atomically and return remaining capacity.
-- [ ] Run backend tests and Vue build.
-- [ ] Commit with `feat: add activity registration`.
+- [x] Write a failing test that registration fails when capacity is reached.
+- [x] Write a failing test that duplicate registration by the same student fails.
+- [x] Implement registration atomically and return remaining capacity.
+- [x] Run backend tests and Vue build.
+- [x] Commit with `feat: add activity registration`.
 
 ### Task 6: Check-In and Credit Records
 
