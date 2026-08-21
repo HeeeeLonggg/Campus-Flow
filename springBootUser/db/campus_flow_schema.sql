@@ -69,3 +69,25 @@ CREATE TABLE IF NOT EXISTS activity_registration (
     UNIQUE KEY uk_activity_student (activity_id, student_id),
     KEY idx_registration_activity_status (activity_id, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS activity_check_in (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    activity_id BIGINT NOT NULL,
+    student_id BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    checked_in_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_checkin_activity_student (activity_id, student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS credit_record (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    activity_id BIGINT NOT NULL,
+    student_id BIGINT NOT NULL,
+    points INT NOT NULL,
+    reason VARCHAR(200) NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_credit_activity_student (activity_id, student_id),
+    KEY idx_credit_student (student_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

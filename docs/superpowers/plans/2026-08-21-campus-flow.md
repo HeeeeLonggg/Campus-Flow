@@ -110,10 +110,10 @@
 - Consumes: completed activity and registration status.
 - Produces: `POST /activity/{id}/check-ins` and read-only student credit history.
 
-- [ ] Write a failing test that a no-show creates exactly one negative credit record.
-- [ ] Implement idempotent check-in and credit recording.
-- [ ] Run backend tests and Vue build.
-- [ ] Commit with `feat: add check-in and credit records`.
+- [x] Write a failing test that a no-show creates exactly one negative credit record.
+- [x] Implement idempotent check-in and credit recording.
+- [x] Run backend tests and Vue build.
+- [x] Commit with `feat: add check-in and credit records`.
 
 ### Task 7: Analytics and Project Delivery
 

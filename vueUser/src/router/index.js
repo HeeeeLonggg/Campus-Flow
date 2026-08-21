@@ -15,6 +15,7 @@ import Activity from '@/pages/Activity'
 import ActivityApproval from '@/pages/ActivityApproval'
 import Reservation from '@/pages/Reservation'
 import Registration from '@/pages/Registration'
+import CheckIn from '@/pages/CheckIn'
 
 let routes = [
   {
@@ -100,6 +101,13 @@ let routes = [
         name: '活动报名',
         auth:'student',
         iconCls: 'fa fa-users fa-fw'
+      },
+      {
+        path: '/check-in',
+        component: CheckIn,
+        name: '活动签到',
+        auth:'teacher',
+        iconCls: 'fa fa-qrcode fa-fw'
       },
       {
         path: '/log',

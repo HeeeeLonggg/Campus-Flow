@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.CreditRecordDao">
+    <resultMap id="BaseResultMap" type="com.wwhy.entity.CreditRecordEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="activity_id" property="activityId" jdbcType="BIGINT"/>
+        <result column="student_id" property="studentId" jdbcType="BIGINT"/>
+        <result column="points" property="points" jdbcType="INTEGER"/>
+        <result column="reason" property="reason" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <select id="existsByActivityAndStudent" resultType="int">
+        select count(1) from credit_record where activity_id = #{activityId,jdbcType=BIGINT} and student_id = #{studentId,jdbcType=BIGINT}
+    </select>
+    <select id="selectByStudentId" resultMap="BaseResultMap" parameterType="long">
+        select id, activity_id, student_id, points, reason, created_at from credit_record
+        where student_id = #{studentId,jdbcType=BIGINT} order by id desc
+    </select>
+    <insert id="insertSelective" parameterType="com.wwhy.entity.CreditRecordEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into credit_record (activity_id, student_id, points, reason)
+        values (#{activityId,jdbcType=BIGINT}, #{studentId,jdbcType=BIGINT}, #{points,jdbcType=INTEGER}, #{reason,jdbcType=VARCHAR})
+    </insert>
+</mapper>
