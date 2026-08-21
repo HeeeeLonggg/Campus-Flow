@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.ActivityDao">
+    <resultMap id="BaseResultMap" type="com.wwhy.entity.ActivityEntity">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="venue_id" property="venueId" jdbcType="BIGINT"/>
+        <result column="organizer_id" property="organizerId" jdbcType="BIGINT"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="VARCHAR"/>
+        <result column="start_time" property="startTime" jdbcType="TIMESTAMP"/>
+        <result column="end_time" property="endTime" jdbcType="TIMESTAMP"/>
+        <result column="capacity" property="capacity" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="VARCHAR"/>
+        <result column="created_at" property="createdAt" jdbcType="TIMESTAMP"/>
+        <result column="updated_at" property="updatedAt" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    <sql id="Base_Column_List">id, venue_id, organizer_id, title, description, start_time, end_time, capacity, status, created_at, updated_at</sql>
+    <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="long">
+        select <include refid="Base_Column_List"/> from activity where id = #{id,jdbcType=BIGINT}
+    </select>
+    <select id="selectAll" resultMap="BaseResultMap" parameterType="com.wwhy.entity.ActivityEntity">
+        select <include refid="Base_Column_List"/> from activity
+        <where>
+            <if test="title != null and title.trim().length() > 0">and title like concat('%', #{title,jdbcType=VARCHAR}, '%')</if>
+            <if test="status != null">and status = #{status,jdbcType=VARCHAR}</if>
+            <if test="venueId != null">and venue_id = #{venueId,jdbcType=BIGINT}</if>
+        </where>
+        order by id desc
+    </select>
+    <insert id="insertSelective" parameterType="com.wwhy.entity.ActivityEntity" useGeneratedKeys="true" keyProperty="id">
+        insert into activity (venue_id, organizer_id, title, description, start_time, end_time, capacity, status)
+        values (#{venueId,jdbcType=BIGINT}, #{organizerId,jdbcType=BIGINT}, #{title,jdbcType=VARCHAR},
+                #{description,jdbcType=VARCHAR}, #{startTime,jdbcType=TIMESTAMP}, #{endTime,jdbcType=TIMESTAMP},
+                #{capacity,jdbcType=INTEGER}, #{status,jdbcType=VARCHAR})
+    </insert>
+    <update id="updateStatus">
+        update activity set status = #{status,jdbcType=VARCHAR}, updated_at = now() where id = #{id,jdbcType=BIGINT}
+    </update>
+</mapper>

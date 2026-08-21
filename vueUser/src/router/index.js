@@ -11,6 +11,8 @@ import Teacher from '@/pages/Teacher'
 import Log from '@/pages/Log'
 import BasicData from '@/pages/BasicData'
 import Venue from '@/pages/Venue'
+import Activity from '@/pages/Activity'
+import ActivityApproval from '@/pages/ActivityApproval'
 
 let routes = [
   {
@@ -68,6 +70,20 @@ let routes = [
         name: '场地管理',
         auth:'teacher',
         iconCls: 'fa fa-building-o fa-fw'
+      },
+      {
+        path: '/activity',
+        component: Activity,
+        name: '活动管理',
+        auth:'teacher',
+        iconCls: 'fa fa-calendar fa-fw'
+      },
+      {
+        path: '/activity-approval',
+        component: ActivityApproval,
+        name: '活动审批',
+        auth:'teacher',
+        iconCls: 'fa fa-check-square-o fa-fw'
       },
       {
         path: '/log',

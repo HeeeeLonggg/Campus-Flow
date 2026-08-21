@@ -60,11 +60,11 @@
 - Consumes: active venues from `VenueService`.
 - Produces: `POST /activity`, `POST /activity/{id}/approve`, `POST /activity/{id}/reject`.
 
-- [ ] Write a failing test that a newly created activity is `PENDING`.
-- [ ] Write a failing test that approval sets `APPROVED` and stores one audit log entry.
-- [ ] Implement the minimal activity and audit workflow.
-- [ ] Run backend tests and Vue build.
-- [ ] Commit with `feat: add activity approval workflow`.
+- [x] Write a failing test that a newly created activity is `PENDING`.
+- [x] Write a failing test that approval sets `APPROVED` and stores one audit log entry.
+- [x] Implement the minimal activity and audit workflow.
+- [x] Run backend tests and Vue build.
+- [x] Commit with `feat: add activity approval workflow`.
 
 ### Task 4: Reservation Conflict Detection
 

@@ -14,3 +14,31 @@ CREATE TABLE IF NOT EXISTS venue (
     KEY idx_venue_status (status),
     KEY idx_venue_location (location)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS activity (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    venue_id BIGINT NOT NULL,
+    organizer_id BIGINT NOT NULL,
+    title VARCHAR(160) NOT NULL,
+    description TEXT,
+    start_time DATETIME,
+    end_time DATETIME,
+    capacity INT,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_activity_status (status),
+    KEY idx_activity_venue_time (venue_id, start_time, end_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS audit_log (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    activity_id BIGINT NOT NULL,
+    operator_id BIGINT NOT NULL,
+    action VARCHAR(30) NOT NULL,
+    comment VARCHAR(500),
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_audit_activity (activity_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
