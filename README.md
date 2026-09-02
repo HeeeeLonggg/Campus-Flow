@@ -1,26 +1,30 @@
 # CampusFlow
 
-CampusFlow is a campus activity and venue coordination platform. It supports activity publishing, venue reservations, approval workflows, registration, check-in, credit records, and operational analytics.
+> 校园活动与场地协同平台
 
-## Current Status
+**作者与维护者：HeeeeLonggg**
 
-This repository is in the initialization phase. The first deliverable establishes the project scope, source attribution, and development plan. Business modules will be implemented in small, independently testable commits.
+CampusFlow 是一个面向校园活动场景的全栈管理系统。它将场地管理、活动审批、预约冲突检测、学生报名、签到与信用分记录串成一个完整的业务流程。
 
-## Planned Stack
+## 已实现功能
 
-- Frontend: Vue, Axios, Element UI, ECharts
-- Backend: Spring Boot, Maven, MyBatis
-- Data: MySQL
+- 场地新增、查询、启用与停用
+- 活动创建、审批和审计日志
+- 场地预约与时间段冲突检测
+- 学生报名、容量限制和重复报名拦截
+- 活动签到、缺席记录和信用分扣减
 
-## Planned Roles
+## 技术栈
 
-- Student: browse activities, register, check in, and view credit records.
-- Organizer: create activities and request venues.
-- Administrator: manage venues, approve activities, and review violations.
+- 前端：Vue 2、Axios、Element UI、ECharts
+- 后端：Spring Boot、Maven、MyBatis
+- 数据库：MySQL
 
-## Attribution and License
+## 角色设计
 
-CampusFlow is a derivative work based on [Iamoldwang/spring-boot-vue](https://github.com/Iamoldwang/spring-boot-vue), released under the Apache License 2.0. The original `LICENSE` file is retained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the source and modification record.
+- 学生：浏览活动、报名、预约场地和查看信用记录
+- 组织者：创建活动、提交场地预约
+- 管理员：维护场地、审批活动、处理签到与违规记录
 
 ## Development Notes
 
@@ -31,3 +35,7 @@ CampusFlow is a derivative work based on [Iamoldwang/spring-boot-vue](https://gi
 ## Configuration
 
 The repository contains no real credentials or personal data. Copy `springBootUser/src/main/resources/application-local.properties.example` to `application-local.properties`, then provide your own local database and Redis values. Production configuration is supplied through environment variables prefixed with `CAMPUSFLOW_`.
+
+## Open Source Notice
+
+This project includes code derived from an Apache-2.0 licensed upstream project. The required license and attribution are retained in [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
