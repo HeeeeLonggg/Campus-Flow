@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.wwhy.dao.AnalyticsDao">
+    <select id="aggregateVenueUtilization" resultType="com.wwhy.vo.VenueUtilizationVO">
+        select v.id as venue_id, v.name as venue_name,
+               coalesce(sum(timestampdiff(MINUTE,
+                   greatest(r.start_time, #{startTime,jdbcType=TIMESTAMP}),
+                   least(r.end_time, #{endTime,jdbcType=TIMESTAMP}))), 0) as reserved_minutes
+        from venue v
+        left join venue_reservation r on r.venue_id = v.id
+          and r.status in ('PENDING', 'APPROVED')
+          and r.start_time &lt; #{endTime,jdbcType=TIMESTAMP}
+          and r.end_time &gt; #{startTime,jdbcType=TIMESTAMP}
+        where v.status = 1
+        group by v.id, v.name
+        order by reserved_minutes desc, v.id asc
+    </select>
+</mapper>

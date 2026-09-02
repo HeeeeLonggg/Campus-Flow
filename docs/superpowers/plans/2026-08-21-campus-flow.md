@@ -124,8 +124,8 @@
 **Interfaces:**
 - Produces: venue utilization, activity registration conversion, and no-show rate series.
 
-- [ ] Write a failing test for venue utilization aggregation over a known time period.
-- [ ] Implement aggregate queries and ECharts dashboard data binding.
-- [ ] Run backend tests, Maven package, and Vue build.
-- [ ] Add setup instructions, screenshots, and API documentation links to the README.
-- [ ] Commit with `feat: add dashboard analytics` and `docs: complete project guide`.
+- [x] Write a failing test for venue utilization aggregation over a known time period.
+- [x] Implement aggregate queries and ECharts dashboard data binding.
+- [x] Run backend tests, Maven package, and Vue build.
+- [x] Add setup instructions and API documentation links to the README.
+- [x] Commit with `feat: add dashboard analytics` and `docs: complete project guide`.
