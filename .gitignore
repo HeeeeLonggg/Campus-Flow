@@ -43,3 +43,6 @@ application-local.yml
 .env
 .env.*
 !.env.example
+task_plan.md
+findings.md
+progress.md
