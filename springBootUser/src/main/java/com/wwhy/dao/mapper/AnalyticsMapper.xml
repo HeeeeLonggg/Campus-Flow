@@ -8,11 +8,31 @@
                    least(r.end_time, #{endTime,jdbcType=TIMESTAMP}))), 0) as reserved_minutes
         from venue v
         left join venue_reservation r on r.venue_id = v.id
-          and r.status in ('PENDING', 'APPROVED')
+          and r.status = 'APPROVED'
           and r.start_time &lt; #{endTime,jdbcType=TIMESTAMP}
           and r.end_time &gt; #{startTime,jdbcType=TIMESTAMP}
         where v.status = 1
         group by v.id, v.name
         order by reserved_minutes desc, v.id asc
+    </select>
+    <select id="aggregateActivityAnalytics" resultType="com.wwhy.vo.ActivityAnalyticsVO">
+        select a.id as activity_id, a.title as activity_title, a.capacity,
+               coalesce(reg.registered_count, 0) as registered_count,
+               coalesce(ns.no_show_count, 0) as no_show_count
+        from activity a
+        left join (
+            select activity_id, count(1) as registered_count
+            from activity_registration where status = 'REGISTERED'
+            group by activity_id
+        ) reg on reg.activity_id = a.id
+        left join (
+            select activity_id, count(1) as no_show_count
+            from activity_check_in where status = 'NO_SHOW'
+            group by activity_id
+        ) ns on ns.activity_id = a.id
+        where a.status = 'APPROVED'
+          and a.start_time &lt; #{endTime,jdbcType=TIMESTAMP}
+          and a.end_time &gt; #{startTime,jdbcType=TIMESTAMP}
+        order by a.start_time desc, a.id asc
     </select>
 </mapper>

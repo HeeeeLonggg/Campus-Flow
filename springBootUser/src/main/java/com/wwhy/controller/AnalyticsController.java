@@ -34,4 +34,32 @@ public class AnalyticsController {
         }
         return CommResult.ok(analyticsService.getVenueUtilization(startTime, endTime));
     }
+
+    @GetMapping(value = "/registration-conversion", produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    public CommResult registrationConversion(
+            @RequestParam(value = "startTime", required = false) @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date startTime,
+            @RequestParam(value = "endTime", required = false) @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date endTime) {
+        Date[] range = normalizeRange(startTime, endTime);
+        return CommResult.ok(analyticsService.getRegistrationConversion(range[0], range[1]));
+    }
+
+    @GetMapping(value = "/no-show-rate", produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    public CommResult noShowRate(
+            @RequestParam(value = "startTime", required = false) @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date startTime,
+            @RequestParam(value = "endTime", required = false) @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") Date endTime) {
+        Date[] range = normalizeRange(startTime, endTime);
+        return CommResult.ok(analyticsService.getNoShowRate(range[0], range[1]));
+    }
+
+    private Date[] normalizeRange(Date startTime, Date endTime) {
+        Date normalizedEnd = endTime == null ? new Date() : endTime;
+        Date normalizedStart = startTime;
+        if (normalizedStart == null) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(normalizedEnd);
+            calendar.add(Calendar.DAY_OF_MONTH, -30);
+            normalizedStart = calendar.getTime();
+        }
+        return new Date[]{normalizedStart, normalizedEnd};
+    }
 }

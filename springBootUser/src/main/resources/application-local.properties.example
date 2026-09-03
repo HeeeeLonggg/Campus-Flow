@@ -1,9 +1,11 @@
 # Copy this file to application-local.properties and supply your own local values.
 # application-local.properties is ignored by Git.
-spring.profiles.active=dev
+spring.profiles.active=local
 CAMPUSFLOW_DB_URL=jdbc:mysql://127.0.0.1:3306/campus_flow?useUnicode=true&characterEncoding=utf8&autoReconnect=true
 CAMPUSFLOW_DB_USERNAME=root
 CAMPUSFLOW_DB_PASSWORD=
 CAMPUSFLOW_REDIS_HOST=127.0.0.1
 CAMPUSFLOW_REDIS_PORT=6379
 CAMPUSFLOW_REDIS_PASSWORD=
+CAMPUSFLOW_DRUID_USERNAME=admin
+CAMPUSFLOW_DRUID_PASSWORD=

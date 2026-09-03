@@ -13,7 +13,7 @@ CampusFlow 是一个面向校园活动场景的全栈管理系统。它将场地
 - 场地预约与时间段冲突检测
 - 学生报名、容量限制和重复报名拦截
 - 活动签到、缺席记录和信用分扣减
-- Dashboard 场地利用率统计与时间范围筛选
+- Dashboard 场地利用率、报名转化率与缺席率统计
 
 ## 技术栈
 
@@ -41,11 +41,19 @@ The repository contains no real credentials or personal data. Copy `springBootUs
 
 1. Create a MySQL database named `campus_flow` and run `springBootUser/db/campus_flow_schema.sql`.
 2. Copy `springBootUser/src/main/resources/application-local.properties.example` to `application-local.properties` and fill in your local MySQL and Redis settings.
-3. Start the backend from `springBootUser` with `mvn spring-boot:run`.
+3. Start the backend from `springBootUser` with `mvn spring-boot:run -Dspring-boot.run.profiles=local`.
 4. Start the Vue development server from `vueUser` with `npm install` followed by `npm run dev`.
 5. Open the URL printed by the Vue development server and sign in with a local account from your database.
 
 The backend API context path is `/user`; the default development frontend target is `http://localhost:8088/user`.
+
+## Analytics API
+
+- `GET /user/analytics/venue-utilization` returns approved reservation minutes and utilization by venue.
+- `GET /user/analytics/registration-conversion` returns registered students divided by each approved activity capacity.
+- `GET /user/analytics/no-show-rate` returns no-show students divided by registered students.
+
+All three endpoints accept `startTime` and `endTime` in `yyyy-MM-dd HH:mm:ss` format. The dashboard treats the selected end date as inclusive and sends the following day as the exclusive upper bound.
 
 ## Open Source Notice
 
